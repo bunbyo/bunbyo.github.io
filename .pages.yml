@@ -1,0 +1,20 @@
+﻿media:
+  input: public/images
+  output: /images
+
+content:
+  - name: news
+    label: お知らせ
+    type: collection
+    path: src/content/news
+    fields:
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - name: date
+        label: 日付
+        type: date
+      - name: body
+        label: 本文
+        type: rich-text
