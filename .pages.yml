@@ -22,3 +22,12 @@ content:
       - name: body
         label: 本文
         type: rich-text
+
+  - name: recruit
+    label: Recruit
+    type: file
+    path: src/content/recruit.json
+    fields:
+      - name: image
+        label: 掲載画像
+        type: image

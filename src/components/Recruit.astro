@@ -1,7 +1,12 @@
+---
+import recruit from '../content/recruit.json';
+const image = recruit.image?.trim() || '/images/group-placeholder.svg';
+---
+
 <section id="recruit" aria-labelledby="recruit-heading">
   <h2 id="recruit-heading">Recruit</h2>
   <div class="common-inner">
-    <img src="/images/group-placeholder.svg" width="640" height="480" alt="集合写真の代わりの中立的なプレースホルダー" loading="lazy" />
+    <img src={image} width="640" height="480" alt="集合写真の代わりの中立的なプレースホルダー" loading="lazy" />
     <h3>大学院生募集のご案内（架空）</h3>
     <p>研究室の研究内容や見学についてご案内するためのサンプルです。実際の募集は行っていません。お問い合わせ先も架空の情報であり、連絡にはご利用いただけません。</p>
     <div class="btn"><a href="/access/#contact">Contact</a></div>
