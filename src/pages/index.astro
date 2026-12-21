@@ -17,7 +17,16 @@ const news = Object.values(
     {news.map((item) => (
       <article>
         <h3>{item.frontmatter.title}</h3>
-        <p>{String(item.frontmatter.date)}</p>
+        <p>{String(item.frontmatter.date).slice(0, 10)}</p>
+
+        {item.frontmatter.image && (
+          <img
+            src={item.frontmatter.image}
+            alt={item.frontmatter.title}
+            style="max-width: 400px; width: 100%; height: auto;"
+          />
+        )}
+
         <item.Content />
       </article>
     ))}
