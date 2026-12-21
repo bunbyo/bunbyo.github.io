@@ -1,16 +1,25 @@
----
+﻿---
+const news = Object.values(
+  import.meta.glob('../content/news/*.md', { eager: true })
+);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lab HP - CMS Test</title>
+  </head>
+  <body>
+    <h1>研究室ホームページ（テスト版）</h1>
+    <hr />
+    <h2>お知らせ</h2>
+
+    {news.map((item) => (
+      <article>
+        <h3>{item.frontmatter.title}</h3>
+        <p>{String(item.frontmatter.date)}</p>
+        <item.Content />
+      </article>
+    ))}
+  </body>
 </html>
