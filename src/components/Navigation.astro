@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+const navigation = [
+  { label: 'Home', href: '/', icon: 'home' },
+  { label: 'News', href: '/category/news/', icon: 'news' },
+  { label: 'Research', href: '/research/', icon: 'research' },
+  { label: 'Publication', href: '/publication', icon: 'publication' },
+  { label: 'Member', href: '/member', icon: 'member' },
+  { label: 'Gallery', href: '/gallery', icon: 'gallery' },
+  { label: 'Links', href: '/link/', icon: 'link' },
+];
+const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<nav id="nav-wrap" aria-label="メインナビゲーション">
+  <div class="contents-inner">
+    <ul>
+      {navigation.map(({ label, href, icon }) => {
+        const current = normalizedPath === (href.replace(/\/$/, '') || '/');
+        return <li class:list={{ 'current-menu-item': current }}><a href={href} aria-current={current ? 'page' : undefined}><Icon name={icon} /><span>{label}</span></a></li>;
+      })}
+    </ul>
+  </div>
+</nav>
