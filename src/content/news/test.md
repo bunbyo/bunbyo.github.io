@@ -1,6 +1,5 @@
-﻿---
-title: CMS Test
+---
+title: ホームページ更新テスト
 date: 2026-12-21
 ---
-
-This is a test announcement.
+Pages CMSからのお知らせ更新テストです。
