@@ -31,3 +31,175 @@ content:
       - name: image
         label: 掲載画像
         type: image
+
+  - name: research
+    label: 研究内容
+    type: file
+    path: src/content/research.json
+    fields:
+      - name: sections
+        label: 研究セクション
+        type: object
+        list: true
+        fields:
+          - &a1
+            name: title
+            label: 見出し
+            type: string
+            required: true
+          - name: description
+            label: 説明
+            type: text
+          - name: images
+            label: 研究画像
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: 掲載画像
+                type: image
+              - name: alt
+                label: 画像の説明
+                type: string
+              - name: caption
+                label: キャプション
+                type: string
+  - name: publication
+    label: 研究業績
+    type: file
+    path: src/content/publication.json
+    fields:
+      - name: publications
+        label: 論文
+        type: object
+        list: true
+        fields:
+          - name: year
+            label: 発表年
+            type: number
+            required: true
+          - name: authors
+            label: 著者
+            type: text
+            required: true
+          - name: title
+            label: 論文タイトル
+            type: string
+            required: true
+          - name: journal
+            label: 掲載誌・巻・ページ
+            type: text
+          - name: doi
+            label: DOIリンク
+            type: string
+            pattern: ^https://doi\.org/\S+$
+            description: https://doi.org/ で始まるURLを入力します。架空のサンプルでは空欄にしてください。
+  - name: member
+    label: メンバー
+    type: file
+    path: src/content/member.json
+    fields:
+      - name: categories
+        label: メンバー区分
+        type: object
+        list: true
+        fields:
+          - *a1
+          - name: members
+            label: メンバー
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: 氏名
+                type: string
+                required: true
+              - name: position
+                label: 役職・学年
+                type: string
+              - name: description
+                label: 紹介・所属
+                type: text
+              - name: image
+                label: プロフィール画像
+                type: image
+  - name: gallery
+    label: ギャラリー
+    type: file
+    path: src/content/gallery.json
+    fields:
+      - name: events
+        label: イベント
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: イベント名
+            type: string
+            required: true
+          - name: date
+            label: 開催日
+            type: date
+            required: true
+          - name: images
+            label: イベント画像
+            type: image
+            options:
+              multiple: true
+  - name: links
+    label: 関連リンク
+    type: file
+    path: src/content/links.json
+    fields:
+      - name: categories
+        label: リンク区分
+        type: object
+        list: true
+        fields:
+          - *a1
+          - name: links
+            label: リンク
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: ウェブサイト名
+                type: string
+                required: true
+              - name: url
+                label: リンク先URL
+                type: string
+                required: true
+                pattern: ^(https?://[^\s]+|/(?!/)[^\s]*)$
+  - name: access
+    label: アクセス
+    type: file
+    path: src/content/access.json
+    fields:
+      - name: locationTitle
+        label: 所在地の見出し
+        type: string
+      - name: institution
+        label: 研究室・機関名
+        type: string
+      - name: address
+        label: 住所
+        type: text
+      - name: phone
+        label: 電話番号
+        type: string
+      - name: email
+        label: メールアドレス
+        type: string
+      - name: image
+        label: 案内図
+        type: image
+      - name: imageAlt
+        label: 案内図の説明
+        type: string
+      - name: instructionsTitle
+        label: 交通案内の見出し
+        type: string
+      - name: instructions
+        label: アクセス方法
+        type: text

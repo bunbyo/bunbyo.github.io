@@ -1,0 +1,15 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/subpages.css';
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<BaseLayout title={title}>
+  <div class="contents-inner subpage" id="page-top">
+    <h1>{title}</h1>
+    <slot />
+  </div>
+  <nav class="page-return" aria-label="ページ移動">
+    <a href="/">› Home</a><a href="#page-top">⌃ Page Top</a>
+  </nav>
+</BaseLayout>

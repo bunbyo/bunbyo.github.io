@@ -1,0 +1,22 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import data from '../content/access.json';
+import { imageUrl } from '../lib/content';
+---
+<SubpageLayout title="Access">
+  <section class="subpage-section" id="contact">
+    <h2>{data.locationTitle}</h2>
+    <div class="subpage-prose contact-details">
+      <p>{data.institution}</p><p>{data.address}</p>
+      {data.phone && <p>TEL：{data.phone}</p>}
+      {data.email && <p>E-mail：{data.email}</p>}
+    </div>
+    <figure class="access-map">
+      <img src={imageUrl(data.image, '/images/map-placeholder.svg')} alt={data.imageAlt || 'アクセス案内図'} width="1200" height="600" loading="lazy" />
+    </figure>
+  </section>
+  <section class="subpage-section">
+    <h2>{data.instructionsTitle}</h2>
+    <p class="subpage-prose">{data.instructions}</p>
+  </section>
+</SubpageLayout>

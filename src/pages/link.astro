@@ -1,0 +1,13 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import data from '../content/links.json';
+import { contentUrl } from '../lib/content';
+---
+<SubpageLayout title="Links">
+  {(data.categories ?? []).map(category => <section class="subpage-section">
+    <h2>{category.title}</h2>
+    <ul class="links-list">{(category.links ?? []).map(link => <li>
+      {contentUrl(link.url) ? <a href={contentUrl(link.url)}>{link.name}</a> : link.name}
+    </li>)}</ul>
+  </section>)}
+</SubpageLayout>

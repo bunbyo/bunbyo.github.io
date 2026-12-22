@@ -1,0 +1,18 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import data from '../content/member.json';
+import { imageUrl } from '../lib/content';
+---
+<SubpageLayout title="Member">
+  {(data.categories ?? []).map((category, index) => <section class="subpage-section member-category">
+    <h2 id={`category-${index}`}>{category.title}</h2>
+    <table class="member-table" aria-labelledby={`category-${index}`}>
+      <tbody>{(category.members ?? []).map(member => <tr>
+        <th scope="row">{member.name}</th>
+        <td>{member.position}</td>
+        <td class="member-description">{member.description}</td>
+        <td class="member-photo">{member.image && <img src={imageUrl(member.image, '/images/person-placeholder.svg')} width="80" height="80" alt={`${member.name}のプロフィール画像`} loading="lazy" />}</td>
+      </tr>)}</tbody>
+    </table>
+  </section>)}
+</SubpageLayout>

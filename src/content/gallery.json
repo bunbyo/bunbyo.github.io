@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "title": "研究室交流会（架空）",
+      "date": "2026-12-01",
+      "images": [
+        "/images/group-placeholder.svg",
+        "/images/group-placeholder.svg",
+        "/images/group-placeholder.svg",
+        "/images/group-placeholder.svg",
+        "/images/group-placeholder.svg",
+        "/images/group-placeholder.svg"
+      ]
+    },
+    {
+      "title": "見学会（架空）",
+      "date": "2026-06-10",
+      "images": [
+        "/images/group-placeholder.svg",
+        "/images/group-placeholder.svg"
+      ]
+    },
+    {
+      "title": "年度の活動紹介（架空）",
+      "date": "2025-04-01",
+      "images": [
+        "/images/group-placeholder.svg",
+        "/images/group-placeholder.svg"
+      ]
+    }
+  ]
+}

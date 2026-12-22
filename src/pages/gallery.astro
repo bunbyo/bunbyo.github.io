@@ -1,0 +1,48 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import data from '../content/gallery.json';
+import { imageUrl, yearsDescending } from '../lib/content';
+const events = [...(data.events ?? [])].sort((a, b) => b.date.localeCompare(a.date));
+const eventYear = (event: typeof events[number]) => Number(event.date.slice(0, 4));
+const years = yearsDescending(events, eventYear);
+---
+<SubpageLayout title="Gallery">
+  {years.map(year => <section class="subpage-section">
+    <h2>{year}</h2>
+    <div class="gallery-grid">
+      {events.filter(event => eventYear(event) === year).flatMap(event => (event.images ?? []).map((image, index) => {
+        const src = imageUrl(image, '/images/group-placeholder.svg');
+        const caption = `${event.title} — ${event.date} (${index + 1})`;
+        return <figure><a class="gallery-image" href={src} data-caption={caption} aria-label={`${caption}：画像を拡大`}>
+          <img src={src} width="320" height="320" alt={caption} loading="lazy" />
+        </a><figcaption>{event.title}<time datetime={event.date}>{event.date}</time></figcaption></figure>;
+      }))}
+    </div>
+  </section>)}
+  <dialog class="image-dialog" aria-labelledby="image-caption">
+    <button type="button" class="dialog-close" autofocus aria-label="拡大画像を閉じる">閉じる ×</button>
+    <figure><img class="enlarged-image" alt="" /><figcaption id="image-caption"></figcaption></figure>
+  </dialog>
+</SubpageLayout>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.image-dialog');
+  const image = dialog?.querySelector<HTMLImageElement>('.enlarged-image');
+  const caption = dialog?.querySelector<HTMLElement>('#image-caption');
+  let trigger: HTMLAnchorElement | undefined;
+  if (dialog && image && caption) {
+    document.querySelectorAll<HTMLAnchorElement>('.gallery-image').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = link;
+        image.src = link.href;
+        image.alt = link.dataset.caption || '';
+        caption.textContent = image.alt;
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector('button')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => trigger?.focus());
+  }
+</script>

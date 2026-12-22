@@ -1,0 +1,15 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import data from '../content/research.json';
+import { imageUrl } from '../lib/content';
+---
+<SubpageLayout title="Research">
+  {(data.sections ?? []).map(section => <section class="subpage-section research-section">
+    <h2>{section.title}</h2>
+    <p class="subpage-prose">{section.description}</p>
+    {(section.images ?? []).map(image => <figure class="research-figure">
+      <img src={imageUrl(image.image, '/images/research-placeholder.svg')} alt={image.alt || section.title} loading="lazy" />
+      {image.caption && <figcaption>{image.caption}</figcaption>}
+    </figure>)}
+  </section>)}
+</SubpageLayout>

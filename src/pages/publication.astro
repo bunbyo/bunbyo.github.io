@@ -1,0 +1,17 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import data from '../content/publication.json';
+import { contentUrl, yearsDescending } from '../lib/content';
+const publications = data.publications ?? [];
+const years = yearsDescending(publications, item => item.year);
+---
+<SubpageLayout title="Publication">
+  {years.map(year => <section class="subpage-section publication-year" data-year={year}>
+    <h2>{year}</h2>
+    {publications.filter(item => item.year === year).map(item => <article class="publication-entry">
+      <h3>{contentUrl(item.doi) ? <a href={contentUrl(item.doi)}>{item.title}</a> : item.title}</h3>
+      <p>{item.authors}</p>
+      <p><em>{item.journal}</em></p>
+    </article>)}
+  </section>)}
+</SubpageLayout>

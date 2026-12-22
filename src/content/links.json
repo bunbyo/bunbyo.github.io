@@ -1,0 +1,30 @@
+{
+  "categories": [
+    {
+      "title": "研究・教育（サンプル）",
+      "links": [
+        {
+          "name": "研究紹介（このプロトタイプ内）",
+          "url": "/research/"
+        },
+        {
+          "name": "研究業績（このプロトタイプ内）",
+          "url": "/publication"
+        }
+      ]
+    },
+    {
+      "title": "研究室情報（サンプル）",
+      "links": [
+        {
+          "name": "メンバー紹介",
+          "url": "/member"
+        },
+        {
+          "name": "アクセス案内",
+          "url": "/access/"
+        }
+      ]
+    }
+  ]
+}

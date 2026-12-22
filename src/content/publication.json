@@ -1,0 +1,39 @@
+{
+  "publications": [
+    {
+      "year": 2025,
+      "authors": "Example A., Sample B., Demo C.（架空）",
+      "title": "Fictional study 1: an example publication for layout preview",
+      "journal": "Example Journal (fictional), 1, 1–10 (2025).",
+      "doi": ""
+    },
+    {
+      "year": 2026,
+      "authors": "Example A., Sample B., Demo C.（架空）",
+      "title": "Fictional study 2: an example publication for layout preview",
+      "journal": "Example Journal (fictional), 2, 1–10 (2026).",
+      "doi": ""
+    },
+    {
+      "year": 2026,
+      "authors": "Example A., Sample B., Demo C.（架空）",
+      "title": "Fictional study 3: an example publication for layout preview",
+      "journal": "Example Journal (fictional), 3, 1–10 (2026).",
+      "doi": ""
+    },
+    {
+      "year": 2025,
+      "authors": "Example A., Sample B., Demo C.（架空）",
+      "title": "Fictional study 4: an example publication for layout preview",
+      "journal": "Example Journal (fictional), 4, 1–10 (2025).",
+      "doi": ""
+    },
+    {
+      "year": 2024,
+      "authors": "Example A., Sample B., Demo C.（架空）",
+      "title": "Fictional study 5: an example publication for layout preview",
+      "journal": "Example Journal (fictional), 5, 1–10 (2024).",
+      "doi": ""
+    }
+  ]
+}
