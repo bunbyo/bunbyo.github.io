@@ -29,14 +29,12 @@
         {
           "name": "サンプル D（架空）",
           "position": "1年",
-          "description": "架空のメンバー紹介",
-          "image": ""
+          "description": "架空のメンバー紹介"
         },
         {
           "name": "サンプル E（架空）",
           "position": "2年",
-          "description": "架空のメンバー紹介",
-          "image": ""
+          "description": "架空のメンバー紹介"
         }
       ]
     },
@@ -46,14 +44,12 @@
         {
           "name": "サンプル G（架空）",
           "position": "1年",
-          "description": "架空のメンバー紹介",
-          "image": ""
+          "description": "架空のメンバー紹介"
         },
         {
           "name": "サンプル H（架空）",
           "position": "2年",
-          "description": "架空のメンバー紹介",
-          "image": ""
+          "description": "架空のメンバー紹介"
         }
       ]
     },
@@ -63,14 +59,22 @@
         {
           "name": "サンプル J（架空）",
           "position": "1年",
-          "description": "架空のメンバー紹介",
-          "image": ""
+          "description": "架空のメンバー紹介"
         },
         {
           "name": "サンプル K（架空）",
           "position": "2年",
-          "description": "架空のメンバー紹介",
-          "image": ""
+          "description": "架空のメンバー紹介"
+        }
+      ]
+    },
+    {
+      "title": "SYA",
+      "members": [
+        {
+          "name": "SYA",
+          "position": "1年",
+          "description": "SYAです"
         }
       ]
     }
