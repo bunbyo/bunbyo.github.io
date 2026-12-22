@@ -1,21 +1,34 @@
-# Subpage editing
+# 日本語・英語コンテンツの編集
 
-Open the matching singleton in Pages CMS: 研究内容, 研究業績, メンバー, ギャラリー, 関連リンク or アクセス. All content is stored in the corresponding JSON file in `src/content/`.
+Pages CMS の同じ編集画面で、日本語と英語を編集します。既存の日本語フィールドはそのままです。「（英語）」の項目は任意で、空欄または空白のみの場合、その項目の日本語を表示します。自動翻訳は行いません。英語ページには、この表示ルールの案内があります。
 
-- Research: add/remove/reorder sections and their images; edit headings, descriptions, image descriptions and captions.
-- Publication: add/remove publications and edit year, authors, title, journal details and optional full DOI URL. The site automatically groups years newest first. Within a year, CMS list order is preserved. Fictional examples deliberately have no DOI.
-- Member: add/remove/reorder categories and members. Profile images are optional; rows without an image retain the table layout.
-- Gallery: add events with a title, date and multiple images. Events are sorted newest first and grouped by year. Clicking a thumbnail opens an enlargement; Escape or the close button dismisses it. Without JavaScript, the image link still works.
-- Links: add categories and named links. Use an HTTP(S) URL or a site-relative path such as `/research/`.
-- Access: edit location/contact details, the local map image, and directions. Multi-line text retains its line breaks.
+- **お知らせ**: タイトルと本文をそれぞれ日本語・英語で編集できます。日本語本文は従来の Markdown 本文、英語本文は同じファイルの body_en に保存します。両方とも Markdown のリンク・画像・書式を利用できます。日付と掲載画像は共通です。ホームは最新6件、Newsページは全件を表示します。
+- **Recruit**: 募集見出し・案内・画像説明を両言語で編集します。掲載画像は共通で、既存のアップロード画像を維持しています。
+- **ホームの研究紹介**: 紹介文の段落を追加・並べ替えし、各段落の日本語と英語を編集できます。
+- **研究内容**: セクション、見出し、説明、画像説明、キャプションを編集します。セクションと画像の順序・画像ファイルは共通です。
+- **研究業績**: 著者、論文タイトル、掲載誌、年、DOIリンクは原文の書誌情報として両言語で共通です。年の降順で自動表示し、同じ年では入力順を維持します。架空サンプルのDOIは空欄にします。
+- **メンバー**: 区分、氏名、役職・学年、紹介を両言語で編集できます。メンバーの追加・削除とプロフィール画像は共通です。
+- **ギャラリー**: イベント名と説明を両言語で編集できます。日付と複数画像は共通で、日付の降順に表示します。画像はクリックで拡大し、閉じるボタンまたはEscapeキーで閉じます。
+- **関連リンク**: 区分とサイト名を両言語で編集できます。URLは一度だけ入力します。サイト内は /research/ のように日本語側のパスを指定すれば、英語ページでは対応する /en/ のパスへ切り替わります。
+- **アクセス**: 所在地見出し、機関名、住所、案内図の説明、交通案内を両言語で編集できます。電話番号、メールアドレス、案内図は共通です。
 
-Use the existing media library for uploads. Keep the prototype content fictional and use neutral images. Existing News and Recruit entries are unchanged. English remains a placeholder.
+画像は従来のメディアライブラリ（public/images → /images）から選択してください。プロトタイプ用の追加コンテンツには架空の情報を使用します。英語の入力がない既存記事・ユーザー編集内容もそのまま表示されます。
 
-Local checks (no additional dependencies):
+## 開発者向け
+
+既存の日本語URLを維持し、対応する英語URLを /en/ 以下に生成します。JA/EN切り替えは同じページへ移動します。src/lib/i18n.ts にルートと共通UI文言、フィールド単位のフォールバックを集約しています。src/pages/[...route].astro が、src/views/ の8つの共有テンプレートを両言語で生成します。
+
+構造化データは src/content/ の既存JSONとMarkdownを共用し、翻訳可能な文字列に任意の _en フィールドを追加しています。画像、日付、URL、出版物の書誌情報は複製しません。ニュースの英語本文は Astro に同梱されている Markdown レンダラーでビルド時にHTML化します。新たな依存関係は追加していません。英語のニュース本文内でもサイト内リンクは対応する英語ルートに変換されます。ヒーロー画像は両言語で同じファイルを使用します。
+
+CMSフィールドは [Pages CMSの対応フィールド](https://pagescms.org/docs/configuration/fields/)を使用しています。編集者はソースコードを変更する必要がありません。
+
+ローカル検証:
 
 ```sh
 npm.cmd run build
 node scripts/validate-subpages.mjs
 ```
 
-Saving content follows the existing Pages CMS/GitHub workflow. Repository changes must be published through that workflow before they appear on the deployed static site.
+検証スクリプトは全CMSフィールド・データ、16ルート、言語切り替え、内部リンクと画像、共有メタデータ、日本語フォールバックを確認します。Node.js 22.23.4以上が必要です。
+
+保存後の公開は、従来のPages CMS/GitHubのワークフローに従います。静的サイトのため、公開サイトへの反映にはそのワークフローでのビルド・デプロイが必要です。

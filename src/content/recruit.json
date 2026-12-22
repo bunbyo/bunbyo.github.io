@@ -1,3 +1,9 @@
 {
-  "image": "/images/IMG_4652.jpg"
+  "image": "/images/IMG_4652.jpg",
+  "title": "大学院生募集のご案内（架空）",
+  "description": "研究室の研究内容や見学についてご案内するためのサンプルです。実際の募集は行っていません。お問い合わせ先も架空の情報であり、連絡にはご利用いただけません。",
+  "alt": "集合写真の代わりの中立的なプレースホルダー",
+  "title_en": "Graduate study information (fictional)",
+  "description_en": "This is sample information about a fictional laboratory. No applications, visits or enquiries are accepted through this prototype. The contact details are fictional.",
+  "alt_en": "Recruitment illustration for this unofficial prototype"
 }

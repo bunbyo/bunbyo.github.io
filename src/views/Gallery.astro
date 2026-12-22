@@ -1,7 +1,12 @@
 ---
+import { language, localized, interfaceText } from '../lib/i18n';
 import SubpageLayout from '../layouts/SubpageLayout.astro';
-import data from '../content/gallery.json';
+import source from '../content/gallery.json';
 import { imageUrl, yearsDescending } from '../lib/content';
+const lang = language(Astro.url.pathname);
+const ui = interfaceText(lang);
+const data = localized(source, lang);
+
 const events = [...(data.events ?? [])].sort((a, b) => b.date.localeCompare(a.date));
 const eventYear = (event: typeof events[number]) => Number(event.date.slice(0, 4));
 const years = yearsDescending(events, eventYear);
@@ -13,14 +18,14 @@ const years = yearsDescending(events, eventYear);
       {events.filter(event => eventYear(event) === year).flatMap(event => (event.images ?? []).map((image, index) => {
         const src = imageUrl(image, '/images/group-placeholder.svg');
         const caption = `${event.title} — ${event.date} (${index + 1})`;
-        return <figure><a class="gallery-image" href={src} data-caption={caption} aria-label={`${caption}：画像を拡大`}>
+        return <figure><a class="gallery-image" href={src} data-caption={caption} aria-label={`${caption}: ${ui.enlarge}`}>
           <img src={src} width="320" height="320" alt={caption} loading="lazy" />
-        </a><figcaption>{event.title}<time datetime={event.date}>{event.date}</time></figcaption></figure>;
+        </a><figcaption>{event.title}{event.description && <p>{event.description}</p>}<time datetime={event.date}>{event.date}</time></figcaption></figure>;
       }))}
     </div>
   </section>)}
   <dialog class="image-dialog" aria-labelledby="image-caption">
-    <button type="button" class="dialog-close" autofocus aria-label="拡大画像を閉じる">閉じる ×</button>
+    <button type="button" class="dialog-close" autofocus aria-label={ui.closeImage}>{ui.close}</button>
     <figure><img class="enlarged-image" alt="" /><figcaption id="image-caption"></figcaption></figure>
   </dialog>
 </SubpageLayout>

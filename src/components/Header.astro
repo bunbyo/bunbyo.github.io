@@ -1,23 +1,26 @@
 ---
 import Navigation from './Navigation.astro';
 import Icon from './Icon.astro';
-const english = Astro.url.pathname.startsWith('/en');
+import { language, interfaceText, localPath } from '../lib/i18n';
+const lang = language(Astro.url.pathname);
+const ui = interfaceText(lang);
+const english = lang === 'en';
 ---
 <header class="site-header">
   <div class="contents-inner header-top">
-    <a class="header-logo" href="/" aria-label="分子生命解析学研究室 ホーム">
+    <a class="header-logo" href={localPath('/', lang)} aria-label={ui.lab}>
       <img src="/images/lab-mark.svg" width="64" height="64" alt="" />
-      <span class="brand-text"><span>架空大学大学院生命科学研究院</span><span>分子生命解析学</span></span>
+      <span class="brand-text"><span>{ui.institution}</span><span>{ui.lab}</span></span>
     </a>
     <div class="header-tools">
       <div class="sub-menu-wrap">
-        <a class="access-link" href="/access/"><Icon name="access" />Access</a>
+        <a class="access-link" href={localPath('/access/', lang)}><Icon name="access" />Access</a>
         <ul class="language-switcher" aria-label="Language">
-          <li class:list={{ current: english }}><a href="/en/" lang="en" hreflang="en">English</a></li>
-          <li class:list={{ current: !english }}><a href="/" lang="ja" hreflang="ja">日本語</a></li>
+          <li class:list={{ current: english }}><a href={localPath(Astro.url.pathname, 'en')} lang="en" hreflang="en" aria-current={english ? 'page' : undefined}>English</a></li>
+          <li class:list={{ current: !english }}><a href={localPath(Astro.url.pathname, 'ja')} lang="ja" hreflang="ja" aria-current={!english ? 'page' : undefined}>日本語</a></li>
         </ul>
       </div>
-      <p class="prototype-label">非公式プロトタイプ / Unofficial prototype</p>
+      <p class="prototype-label">{ui.prototype}</p>
     </div>
   </div>
   <Navigation />

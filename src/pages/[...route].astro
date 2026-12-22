@@ -1,0 +1,20 @@
+---
+import { routes } from '../lib/i18n';
+import Home from '../views/Home.astro';
+import News from '../views/News.astro';
+import Research from '../views/Research.astro';
+import Publication from '../views/Publication.astro';
+import Member from '../views/Member.astro';
+import Gallery from '../views/Gallery.astro';
+import Links from '../views/Links.astro';
+import Access from '../views/Access.astro';
+export function getStaticPaths() {
+  return routes.flatMap(route => ['ja', 'en'].map(lang => ({
+    params: { route: (lang === 'en' ? 'en/' : '') + route.path.replace(/^\/|\/$/g, '') || undefined },
+    props: { page: route.key },
+  })));
+}
+const pages = { home: Home, news: News, research: Research, publication: Publication, member: Member, gallery: Gallery, links: Links, access: Access };
+const Page = pages[Astro.props.page as keyof typeof pages];
+---
+<Page />

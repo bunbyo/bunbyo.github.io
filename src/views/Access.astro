@@ -1,7 +1,11 @@
 ---
+import { language, localized, interfaceText } from '../lib/i18n';
 import SubpageLayout from '../layouts/SubpageLayout.astro';
-import data from '../content/access.json';
+import source from '../content/access.json';
 import { imageUrl } from '../lib/content';
+const lang = language(Astro.url.pathname);
+const ui = interfaceText(lang);
+const data = localized(source, lang);
 ---
 <SubpageLayout title="Access">
   <section class="subpage-section" id="contact">
@@ -12,7 +16,7 @@ import { imageUrl } from '../lib/content';
       {data.email && <p>E-mail：{data.email}</p>}
     </div>
     <figure class="access-map">
-      <img src={imageUrl(data.image, '/images/map-placeholder.svg')} alt={data.imageAlt || 'アクセス案内図'} width="1200" height="600" loading="lazy" />
+      <img src={imageUrl(data.image, '/images/map-placeholder.svg')} alt={data.imageAlt || ui.map} width="1200" height="600" loading="lazy" />
     </figure>
   </section>
   <section class="subpage-section">

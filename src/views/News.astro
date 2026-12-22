@@ -1,0 +1,16 @@
+---
+import { language, localPath, interfaceText } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsList from '../components/NewsList.astro';
+const lang = language(Astro.url.pathname);
+const ui = interfaceText(lang);
+---
+<BaseLayout title="News">
+  <div class="contents-inner interior-page">
+    <h1>News</h1>
+    <h2>{ui.news}</h2>
+    <p class="page-intro">{ui.newsIntro}</p>
+    <NewsList archive />
+    <div class="btn"><a href={localPath('/', lang)}>Home</a></div>
+  </div>
+</BaseLayout>

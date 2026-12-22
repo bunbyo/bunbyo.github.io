@@ -1,7 +1,10 @@
 ---
+import { language, localized } from '../lib/i18n';
 import SubpageLayout from '../layouts/SubpageLayout.astro';
-import data from '../content/research.json';
+import source from '../content/research.json';
 import { imageUrl } from '../lib/content';
+const lang = language(Astro.url.pathname);
+const data = localized(source, lang);
 ---
 <SubpageLayout title="Research">
   {(data.sections ?? []).map(section => <section class="subpage-section research-section">

@@ -1,7 +1,11 @@
 ---
+import { language, localized, interfaceText } from '../lib/i18n';
 import SubpageLayout from '../layouts/SubpageLayout.astro';
-import data from '../content/member.json';
+import source from '../content/member.json';
 import { imageUrl } from '../lib/content';
+const lang = language(Astro.url.pathname);
+const ui = interfaceText(lang);
+const data = localized(source, lang);
 ---
 <SubpageLayout title="Member">
   {(data.categories ?? []).map((category, index) => <section class="subpage-section member-category">
@@ -11,7 +15,7 @@ import { imageUrl } from '../lib/content';
         <th scope="row">{member.name}</th>
         <td>{member.position}</td>
         <td class="member-description">{member.description}</td>
-        <td class="member-photo">{member.image && <img src={imageUrl(member.image, '/images/person-placeholder.svg')} width="80" height="80" alt={`${member.name}のプロフィール画像`} loading="lazy" />}</td>
+        <td class="member-photo">{member.image && <img src={imageUrl(member.image, '/images/person-placeholder.svg')} width="80" height="80" alt={`${member.name} — ${ui.portrait}`} loading="lazy" />}</td>
       </tr>)}</tbody>
     </table>
   </section>)}

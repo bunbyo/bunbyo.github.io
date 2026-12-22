@@ -5,26 +5,32 @@
       "links": [
         {
           "name": "研究紹介（このプロトタイプ内）",
-          "url": "/research/"
+          "url": "/research/",
+          "name_en": "Research overview (within this prototype)"
         },
         {
           "name": "研究業績（このプロトタイプ内）",
-          "url": "/publication"
+          "url": "/publication",
+          "name_en": "Publications (within this prototype)"
         }
-      ]
+      ],
+      "title_en": "Research and education (sample)"
     },
     {
       "title": "研究室情報（サンプル）",
       "links": [
         {
           "name": "メンバー紹介",
-          "url": "/member"
+          "url": "/member",
+          "name_en": "Members"
         },
         {
           "name": "アクセス案内",
-          "url": "/access/"
+          "url": "/access/",
+          "name_en": "Access information"
         }
-      ]
+      ],
+      "title_en": "Laboratory information (sample)"
     }
   ]
 }

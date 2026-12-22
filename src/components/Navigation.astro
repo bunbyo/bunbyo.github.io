@@ -1,17 +1,13 @@
 ---
 import Icon from './Icon.astro';
-const navigation = [
-  { label: 'Home', href: '/', icon: 'home' },
-  { label: 'News', href: '/category/news/', icon: 'news' },
-  { label: 'Research', href: '/research/', icon: 'research' },
-  { label: 'Publication', href: '/publication', icon: 'publication' },
-  { label: 'Member', href: '/member', icon: 'member' },
-  { label: 'Gallery', href: '/gallery', icon: 'gallery' },
-  { label: 'Links', href: '/link/', icon: 'link' },
-];
+import { routes } from '../lib/i18n';
+import { language, interfaceText, localPath } from '../lib/i18n';
+const lang = language(Astro.url.pathname);
+const ui = interfaceText(lang);
+const navigation = routes.filter(route => route.key !== 'access').map(route => ({...route, href: localPath(route.path, lang)}));
 const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
-<nav id="nav-wrap" aria-label="メインナビゲーション">
+<nav id="nav-wrap" aria-label={ui.navigation}>
   <div class="contents-inner">
     <ul>
       {navigation.map(({ label, href, icon }) => {

@@ -1,13 +1,16 @@
 ---
+import { language, localized, localPath } from '../lib/i18n';
 import SubpageLayout from '../layouts/SubpageLayout.astro';
-import data from '../content/links.json';
+import source from '../content/links.json';
 import { contentUrl } from '../lib/content';
+const lang = language(Astro.url.pathname);
+const data = localized(source, lang);
 ---
 <SubpageLayout title="Links">
   {(data.categories ?? []).map(category => <section class="subpage-section">
     <h2>{category.title}</h2>
     <ul class="links-list">{(category.links ?? []).map(link => <li>
-      {contentUrl(link.url) ? <a href={contentUrl(link.url)}>{link.name}</a> : link.name}
+      {contentUrl(link.url) ? <a href={localPath(contentUrl(link.url)!, lang)}>{link.name}</a> : link.name}
     </li>)}</ul>
   </section>)}
 </SubpageLayout>

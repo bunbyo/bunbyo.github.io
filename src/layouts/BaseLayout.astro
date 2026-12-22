@@ -2,23 +2,29 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-interface Props { title: string; lang?: string; }
-const { title, lang = 'ja' } = Astro.props;
+import { language, interfaceText, localPath } from '../lib/i18n';
+interface Props { title: string; }
+const { title } = Astro.props;
+const lang = language(Astro.url.pathname);
+const ui = interfaceText(lang);
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="架空の分子生命解析学研究室の非公式ウェブサイトプロトタイプ。実在の大学・研究室とは関係ありません。" />
+    <meta name="description" content={ui.description} />
+    <link rel="alternate" hreflang="ja" href={localPath(Astro.url.pathname, 'ja')} />
+    <link rel="alternate" hreflang="en" href={localPath(Astro.url.pathname, 'en')} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title} | 分子生命解析学 — 非公式プロトタイプ</title>
+    <title>{title} | {ui.siteTitle}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-contents">本文へ移動</a>
+    <a class="skip-link" href="#main-contents">{ui.skip}</a>
     <Header />
     <main id="main-contents" tabindex="-1"><slot /></main>
+    {lang === 'en' && <p class="translation-note" lang="en">{ui.fallback}</p>}
     <Footer />
   </body>
 </html>

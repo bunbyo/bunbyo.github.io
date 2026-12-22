@@ -19,7 +19,8 @@
       "images": [
         "/images/group-placeholder.svg",
         "/images/group-placeholder.svg"
-      ]
+      ],
+      "title_en": "Open day (fictional)"
     },
     {
       "title": "年度の活動紹介（架空）",
@@ -27,7 +28,8 @@
       "images": [
         "/images/group-placeholder.svg",
         "/images/group-placeholder.svg"
-      ]
+      ],
+      "title_en": "Annual activities (fictional)"
     }
   ]
 }

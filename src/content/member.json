@@ -7,21 +7,31 @@
           "name": "サンプル A（架空）",
           "position": "教授",
           "description": "架空のメンバー紹介",
-          "image": "/images/person-placeholder.svg"
+          "image": "/images/person-placeholder.svg",
+          "name_en": "Sample A (fictional)",
+          "position_en": "Professor",
+          "description_en": "Fictional member profile"
         },
         {
           "name": "サンプル B（架空）",
           "position": "准教授",
           "description": "架空のメンバー紹介",
-          "image": "/images/person-placeholder.svg"
+          "image": "/images/person-placeholder.svg",
+          "name_en": "Sample B (fictional)",
+          "position_en": "Associate professor",
+          "description_en": "Fictional member profile"
         },
         {
           "name": "サンプル C（架空）",
           "position": "助教",
           "description": "架空のメンバー紹介",
-          "image": "/images/person-placeholder.svg"
+          "image": "/images/person-placeholder.svg",
+          "name_en": "Sample C (fictional)",
+          "position_en": "Assistant professor",
+          "description_en": "Fictional member profile"
         }
-      ]
+      ],
+      "title_en": "Staff"
     },
     {
       "title": "博士課程",
@@ -29,14 +39,21 @@
         {
           "name": "サンプル D（架空）",
           "position": "1年",
-          "description": "架空のメンバー紹介"
+          "description": "架空のメンバー紹介",
+          "name_en": "Sample D (fictional)",
+          "position_en": "Year 1",
+          "description_en": "Fictional member profile"
         },
         {
           "name": "サンプル E（架空）",
           "position": "2年",
-          "description": "架空のメンバー紹介"
+          "description": "架空のメンバー紹介",
+          "name_en": "Sample E (fictional)",
+          "position_en": "Year 2",
+          "description_en": "Fictional member profile"
         }
-      ]
+      ],
+      "title_en": "Doctoral students"
     },
     {
       "title": "修士課程",
@@ -44,14 +61,21 @@
         {
           "name": "サンプル G（架空）",
           "position": "1年",
-          "description": "架空のメンバー紹介"
+          "description": "架空のメンバー紹介",
+          "name_en": "Sample G (fictional)",
+          "position_en": "Year 1",
+          "description_en": "Fictional member profile"
         },
         {
           "name": "サンプル H（架空）",
           "position": "2年",
-          "description": "架空のメンバー紹介"
+          "description": "架空のメンバー紹介",
+          "name_en": "Sample H (fictional)",
+          "position_en": "Year 2",
+          "description_en": "Fictional member profile"
         }
-      ]
+      ],
+      "title_en": "Master’s students"
     },
     {
       "title": "学部生",
@@ -59,14 +83,21 @@
         {
           "name": "サンプル J（架空）",
           "position": "1年",
-          "description": "架空のメンバー紹介"
+          "description": "架空のメンバー紹介",
+          "name_en": "Sample J (fictional)",
+          "position_en": "Year 1",
+          "description_en": "Fictional member profile"
         },
         {
           "name": "サンプル K（架空）",
           "position": "2年",
-          "description": "架空のメンバー紹介"
+          "description": "架空のメンバー紹介",
+          "name_en": "Sample K (fictional)",
+          "position_en": "Year 2",
+          "description_en": "Fictional member profile"
         }
-      ]
+      ],
+      "title_en": "Undergraduates"
     },
     {
       "title": "SYA",
@@ -74,7 +105,8 @@
         {
           "name": "SYA",
           "position": "1年",
-          "description": "SYAです"
+          "description": "SYAです",
+          "position_en": "Year 1"
         }
       ]
     }

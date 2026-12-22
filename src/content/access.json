@@ -7,5 +7,11 @@
   "image": "/images/map-placeholder.svg",
   "imageAlt": "実在の所在地を示さない中立的な案内図",
   "instructionsTitle": "交通アクセス",
-  "instructions": "これは架空のアクセス案内です。実在の施設への経路ではありません。\n\n公共交通機関：サンプル駅から徒歩10分（架空）。\n見学について：このプロトタイプでは見学やお問い合わせの受付は行っていません。"
+  "instructions": "これは架空のアクセス案内です。実在の施設への経路ではありません。\n\n公共交通機関：サンプル駅から徒歩10分（架空）。\n見学について：このプロトタイプでは見学やお問い合わせの受付は行っていません。",
+  "locationTitle_en": "Location and contact",
+  "institution_en": "Molecular Life Science, Example University (fictional)",
+  "address_en": "1-2-3 Research Town, Sample City, 000-0000 (fictional)",
+  "imageAlt_en": "Neutral illustration; not a real location",
+  "instructionsTitle_en": "Directions",
+  "instructions_en": "These are fictional directions, not a route to a real facility.\n\nPublic transport: a ten-minute walk from Example Station (fictional).\nThis prototype does not accept visit requests or enquiries."
 }

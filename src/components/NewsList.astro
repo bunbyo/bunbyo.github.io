@@ -1,6 +1,10 @@
 ---
 import type { MarkdownInstance } from 'astro';
-interface NewsFrontmatter { title: string; date?: string | Date; image?: string; }
+import { satteri } from '@astrojs/markdown-satteri';
+import { language, localized, localizedHtml, interfaceText } from '../lib/i18n';
+const lang = language(Astro.url.pathname);
+const ui = interfaceText(lang);
+interface NewsFrontmatter { title: string; title_en?: string; body_en?: string; date?: string | Date; image?: string; }
 interface Props { limit?: number; archive?: boolean; }
 const { limit, archive = false } = Astro.props;
 // Preserve the Pages CMS collection and its existing frontmatter contract.
@@ -12,18 +16,26 @@ const dateValue = (value: NewsFrontmatter['date']) => {
 const sorted = entries.sort(([pathA, a], [pathB, b]) => dateValue(b.frontmatter.date) - dateValue(a.frontmatter.date) || pathA.localeCompare(pathB));
 const news = limit === undefined ? sorted : sorted.slice(0, limit);
 const formatDate = (value: NewsFrontmatter['date']) => dateValue(value) ? new Date(dateValue(value)).toISOString().slice(0, 10) : '';
+const renderer = await satteri().createRenderer({});
+const articles = await Promise.all(news.map(async ([path, item]) => ({
+  path, frontmatter: localized(item.frontmatter, lang),
+  bodyLanguage: lang === 'en' && item.frontmatter.body_en?.trim() ? 'en' : 'ja',
+  html: localizedHtml(lang === 'en' && item.frontmatter.body_en?.trim()
+    ? (await renderer.render(item.frontmatter.body_en)).code
+    : await item.compiledContent(), lang),
+})));
 ---
 <div class:list={['news-list', { 'news-archive': archive }]}>
-  {news.map(([, item]) => {
+  {articles.map(item => {
     const date = formatDate(item.frontmatter.date);
     return <article class="news-entry">
-      {date ? <time datetime={date}>{date.replaceAll('-', '/')}</time> : <span class="undated">日付未定</span>}
+      {date ? <time datetime={date}>{date.replaceAll('-', '/')}</time> : <span class="undated">{ui.undated}</span>}
       <div class="news-body">
         <h3 class:list={{ 'visually-hidden': !archive }}>{item.frontmatter.title}</h3>
         {item.frontmatter.image && <img class="news-image" src={item.frontmatter.image} alt={item.frontmatter.title} loading="lazy" />}
-        <item.Content />
+        <div lang={item.bodyLanguage} set:html={item.html} />
       </div>
     </article>;
   })}
-  {news.length === 0 && <p>お知らせは準備中です。</p>}
+  {news.length === 0 && <p>{ui.noNews}</p>}
 </div>

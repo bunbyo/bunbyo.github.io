@@ -1,0 +1,34 @@
+---
+import source from '../content/home.json';
+import { language, localized, localPath, interfaceText } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsList from '../components/NewsList.astro';
+import Recruit from '../components/Recruit.astro';
+const lang = language(Astro.url.pathname);
+const data = localized(source, lang);
+const ui = interfaceText(lang);
+---
+
+<BaseLayout title="Home">
+  <h1 class="visually-hidden">{ui.siteTitle}</h1>
+  <div id="main-visual">
+    <img src="/images/main2.jpg" width="2241" height="1056" alt={ui.heroAlt} fetchpriority="high" />
+  </div>
+  <div class="contents-inner home-columns">
+    <section id="news" aria-labelledby="news-heading">
+      <h2 id="news-heading">News</h2>
+      <div class="common-inner"><NewsList limit={6} /></div>
+      <div class="btn"><a href={localPath('/category/news/', lang)}>{ui.more}</a></div>
+    </section>
+    <Recruit />
+  </div>
+  <section id="research-top" aria-labelledby="research-heading">
+    <div class="contents-inner">
+      <h2 id="research-heading">Research</h2>
+      <div class="research-description">
+        {data.paragraphs.map(paragraph => <p>{paragraph.text}</p>)}
+      </div>
+      <div class="btn"><a href={localPath('/research/', lang)}>{ui.more}</a></div>
+    </div>
+  </section>
+</BaseLayout>

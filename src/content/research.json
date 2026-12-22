@@ -7,24 +7,34 @@
         {
           "image": "/images/research-placeholder.svg",
           "alt": "研究紹介用の中立的なプレースホルダー",
-          "caption": "架空の研究イメージ（サンプル）"
+          "caption": "架空の研究イメージ（サンプル）",
+          "alt_en": "Neutral placeholder for research illustrations",
+          "caption_en": "Fictional research illustration (sample)"
         }
-      ]
+      ],
+      "title_en": "Research theme A (fictional)",
+      "description_en": "This is a fictional research overview for an unofficial prototype. No actual results or experimental data are presented.\nUse this area to introduce research aims and activities."
     },
     {
       "title": "研究テーマ B（架空）",
       "description": "これは非公式プロトタイプ用の架空の研究紹介です。実際の研究成果・実験データは掲載していません。\n研究の目的や取り組みを紹介する文章を、この欄で編集できます。",
-      "images": []
+      "images": [],
+      "title_en": "Research theme B (fictional)",
+      "description_en": "This is a fictional research overview for an unofficial prototype. No actual results or experimental data are presented.\nUse this area to introduce research aims and activities."
     },
     {
       "title": "研究テーマ C（架空）",
       "description": "これは非公式プロトタイプ用の架空の研究紹介です。実際の研究成果・実験データは掲載していません。\n研究の目的や取り組みを紹介する文章を、この欄で編集できます。",
-      "images": []
+      "images": [],
+      "title_en": "Research theme C (fictional)",
+      "description_en": "This is a fictional research overview for an unofficial prototype. No actual results or experimental data are presented.\nUse this area to introduce research aims and activities."
     },
     {
       "title": "研究テーマ D（架空）",
       "description": "これは非公式プロトタイプ用の架空の研究紹介です。実際の研究成果・実験データは掲載していません。\n研究の目的や取り組みを紹介する文章を、この欄で編集できます。",
-      "images": []
+      "images": [],
+      "title_en": "Research theme D (fictional)",
+      "description_en": "This is a fictional research overview for an unofficial prototype. No actual results or experimental data are presented.\nUse this area to introduce research aims and activities."
     }
   ]
 }

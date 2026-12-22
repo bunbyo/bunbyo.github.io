@@ -1,7 +1,6 @@
-﻿media:
+media:
   input: public/images
   output: /images
-
 content:
   - name: news
     label: お知らせ
@@ -9,9 +8,13 @@ content:
     path: src/content/news
     fields:
       - name: title
-        label: タイトル
+        label: タイトル（日本語）
         type: string
         required: true
+      - name: title_en
+        label: タイトル（英語）
+        type: string
+        description: 省略すると日本語を表示します。
       - name: date
         label: 日付
         type: date
@@ -20,9 +23,12 @@ content:
         type: image
         required: false
       - name: body
-        label: 本文
+        label: 本文（日本語）
         type: rich-text
-
+      - name: body_en
+        label: 本文（英語）
+        type: rich-text
+        description: 省略すると日本語を表示します。
   - name: recruit
     label: Recruit
     type: file
@@ -31,7 +37,27 @@ content:
       - name: image
         label: 掲載画像
         type: image
-
+      - name: title
+        label: 募集見出し（日本語）
+        type: string
+      - name: title_en
+        label: 募集見出し（英語）
+        type: string
+        description: 省略すると日本語を表示します。
+      - name: description
+        label: 募集案内（日本語）
+        type: text
+      - name: description_en
+        label: 募集案内（英語）
+        type: text
+        description: 省略すると日本語を表示します。
+      - name: alt
+        label: 画像の説明（日本語）
+        type: string
+      - name: alt_en
+        label: 画像の説明（英語）
+        type: string
+        description: 省略すると日本語を表示します。
   - name: research
     label: 研究内容
     type: file
@@ -42,14 +68,21 @@ content:
         type: object
         list: true
         fields:
-          - &a1
-            name: title
-            label: 見出し
+          - name: title
+            label: 見出し（日本語）
             type: string
             required: true
+          - name: title_en
+            label: 見出し（英語）
+            type: string
+            description: 省略すると日本語を表示します。
           - name: description
-            label: 説明
+            label: 説明（日本語）
             type: text
+          - name: description_en
+            label: 説明（英語）
+            type: text
+            description: 省略すると日本語を表示します。
           - name: images
             label: 研究画像
             type: object
@@ -59,11 +92,19 @@ content:
                 label: 掲載画像
                 type: image
               - name: alt
-                label: 画像の説明
+                label: 画像の説明（日本語）
                 type: string
+              - name: alt_en
+                label: 画像の説明（英語）
+                type: string
+                description: 省略すると日本語を表示します。
               - name: caption
-                label: キャプション
+                label: キャプション（日本語）
                 type: string
+              - name: caption_en
+                label: キャプション（英語）
+                type: string
+                description: 省略すると日本語を表示します。
   - name: publication
     label: 研究業績
     type: file
@@ -104,22 +145,41 @@ content:
         type: object
         list: true
         fields:
-          - *a1
+          - name: title
+            label: 見出し（日本語）
+            type: string
+            required: true
+          - name: title_en
+            label: 見出し（英語）
+            type: string
+            description: 省略すると日本語を表示します。
           - name: members
             label: メンバー
             type: object
             list: true
             fields:
               - name: name
-                label: 氏名
+                label: 氏名（日本語）
                 type: string
                 required: true
-              - name: position
-                label: 役職・学年
+              - name: name_en
+                label: 氏名（英語）
                 type: string
+                description: 省略すると日本語を表示します。
+              - name: position
+                label: 役職・学年（日本語）
+                type: string
+              - name: position_en
+                label: 役職・学年（英語）
+                type: string
+                description: 省略すると日本語を表示します。
               - name: description
-                label: 紹介・所属
+                label: 紹介・所属（日本語）
                 type: text
+              - name: description_en
+                label: 紹介・所属（英語）
+                type: text
+                description: 省略すると日本語を表示します。
               - name: image
                 label: プロフィール画像
                 type: image
@@ -134,9 +194,13 @@ content:
         list: true
         fields:
           - name: title
-            label: イベント名
+            label: イベント名（日本語）
             type: string
             required: true
+          - name: title_en
+            label: イベント名（英語）
+            type: string
+            description: 省略すると日本語を表示します。
           - name: date
             label: 開催日
             type: date
@@ -146,6 +210,13 @@ content:
             type: image
             options:
               multiple: true
+          - name: description
+            label: イベントの説明（日本語）
+            type: text
+          - name: description_en
+            label: イベントの説明（英語）
+            type: text
+            description: 省略すると日本語を表示します。
   - name: links
     label: 関連リンク
     type: file
@@ -156,16 +227,27 @@ content:
         type: object
         list: true
         fields:
-          - *a1
+          - name: title
+            label: 見出し（日本語）
+            type: string
+            required: true
+          - name: title_en
+            label: 見出し（英語）
+            type: string
+            description: 省略すると日本語を表示します。
           - name: links
             label: リンク
             type: object
             list: true
             fields:
               - name: name
-                label: ウェブサイト名
+                label: ウェブサイト名（日本語）
                 type: string
                 required: true
+              - name: name_en
+                label: ウェブサイト名（英語）
+                type: string
+                description: 省略すると日本語を表示します。
               - name: url
                 label: リンク先URL
                 type: string
@@ -177,14 +259,26 @@ content:
     path: src/content/access.json
     fields:
       - name: locationTitle
-        label: 所在地の見出し
+        label: 所在地の見出し（日本語）
         type: string
+      - name: locationTitle_en
+        label: 所在地の見出し（英語）
+        type: string
+        description: 省略すると日本語を表示します。
       - name: institution
-        label: 研究室・機関名
+        label: 研究室・機関名（日本語）
         type: string
+      - name: institution_en
+        label: 研究室・機関名（英語）
+        type: string
+        description: 省略すると日本語を表示します。
       - name: address
-        label: 住所
+        label: 住所（日本語）
         type: text
+      - name: address_en
+        label: 住所（英語）
+        type: text
+        description: 省略すると日本語を表示します。
       - name: phone
         label: 電話番号
         type: string
@@ -195,11 +289,40 @@ content:
         label: 案内図
         type: image
       - name: imageAlt
-        label: 案内図の説明
+        label: 案内図の説明（日本語）
         type: string
+      - name: imageAlt_en
+        label: 案内図の説明（英語）
+        type: string
+        description: 省略すると日本語を表示します。
       - name: instructionsTitle
-        label: 交通案内の見出し
+        label: 交通案内の見出し（日本語）
         type: string
+      - name: instructionsTitle_en
+        label: 交通案内の見出し（英語）
+        type: string
+        description: 省略すると日本語を表示します。
       - name: instructions
-        label: アクセス方法
+        label: アクセス方法（日本語）
         type: text
+      - name: instructions_en
+        label: アクセス方法（英語）
+        type: text
+        description: 省略すると日本語を表示します。
+  - name: home
+    label: ホームの研究紹介
+    type: file
+    path: src/content/home.json
+    fields:
+      - name: paragraphs
+        label: 紹介文
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: 本文（日本語）
+            type: text
+          - name: text_en
+            label: 本文（英語）
+            type: text
+            description: 省略すると日本語を表示します。

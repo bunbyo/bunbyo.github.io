@@ -1,7 +1,11 @@
 ---
+import { language, localized } from '../lib/i18n';
 import SubpageLayout from '../layouts/SubpageLayout.astro';
-import data from '../content/publication.json';
+import source from '../content/publication.json';
 import { contentUrl, yearsDescending } from '../lib/content';
+const lang = language(Astro.url.pathname);
+const data = localized(source, lang);
+
 const publications = data.publications ?? [];
 const years = yearsDescending(publications, item => item.year);
 ---
