@@ -5,7 +5,7 @@
       "description": "これは非公式プロトタイプ用の架空の研究紹介です。実際の研究成果・実験データは掲載していません。\n研究の目的や取り組みを紹介する文章を、この欄で編集できます。",
       "images": [
         {
-          "image": "/images/research-placeholder.svg",
+          "image": "/images/research-placeholder.png",
           "alt": "研究紹介用の中立的なプレースホルダー",
           "caption": "架空の研究イメージ（サンプル）",
           "alt_en": "Neutral placeholder for research illustrations",

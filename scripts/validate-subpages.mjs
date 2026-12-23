@@ -55,12 +55,18 @@ function values(fields, data, context, images) {
   }
 }
 
+const imageSources = html => [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
+
 async function validateSources() {
   const images = await validateMedia();
   const config = parse(fs.readFileSync('.pages.yml', 'utf8'));
   assert.deepEqual(config.media, {
     input: 'public/images', output: '/images', extensions: ['jpg', 'jpeg', 'png', 'webp'], maxsize: maxImageBytes,
   });
+  // Trusted developer SVGs can appear in templates, but Pages CMS rejects them in saved fields.
+  const cmsImages = new Set([...images].filter(url =>
+    config.media.extensions.includes(path.extname(url).slice(1).toLowerCase())
+  ));
   const expectedEntries = ['news', 'recruit', 'research', 'publication', 'member', 'gallery', 'links', 'access', 'home'];
   assert.deepEqual(config.content.map(entry => entry.name).sort(), expectedEntries.sort());
   let newsCount = 0;
@@ -72,15 +78,16 @@ async function validateSources() {
       for (const file of fs.readdirSync(entry.path).filter(file => file.endsWith('.md'))) {
         const text = fs.readFileSync(path.join(entry.path, file), 'utf8');
         const article = parseNews(text, file);
-        values(entry.fields, article, file, images);
+        values(entry.fields, article, file, cmsImages);
         for (const lang of ['ja', 'en']) {
-          await renderNews(article, lang, reason => assert.fail('Rejected ' + reason + ' in ' + file + ' (' + lang + ')'));
+          const { html } = await renderNews(article, lang, reason => assert.fail('Rejected ' + reason + ' in ' + file + ' (' + lang + ')'));
+          for (const src of imageSources(html)) assert(cmsImages.has(imagePath(src)), 'Invalid or missing inline image: ' + file);
         }
         newsCount++;
       }
     } else {
       assert.equal(entry.type, 'file');
-      values(entry.fields, JSON.parse(fs.readFileSync(entry.path, 'utf8')), entry.name, images);
+      values(entry.fields, JSON.parse(fs.readFileSync(entry.path, 'utf8')), entry.name, cmsImages);
     }
   }
   console.log('PASS: 9 CMS schemas, ' + newsCount + ' News entries and ' + images.size + ' source media files.');
@@ -114,7 +121,6 @@ async function validateSite() {
   const expectedRoutes = routes.flatMap(route => ['ja', 'en'].map(lang => routeFile(localPath(route.path, lang))));
   assert.deepEqual(files.sort(), expectedRoutes.sort(), 'Unexpected or missing routes');
   let references = 0;
-  const imageSources = html => [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
   for (const route of routes) {
     const versions = {};
     for (const lang of ['ja', 'en']) {

@@ -7,7 +7,7 @@
           "name": "サンプル A（架空）",
           "position": "教授",
           "description": "架空のメンバー紹介",
-          "image": "/images/person-placeholder.svg",
+          "image": "/images/person-placeholder.png",
           "name_en": "Sample A (fictional)",
           "position_en": "Professor",
           "description_en": "Fictional member profile"
@@ -16,7 +16,7 @@
           "name": "サンプル B（架空）",
           "position": "准教授",
           "description": "架空のメンバー紹介",
-          "image": "/images/person-placeholder.svg",
+          "image": "/images/person-placeholder.png",
           "name_en": "Sample B (fictional)",
           "position_en": "Associate professor",
           "description_en": "Fictional member profile"
@@ -25,7 +25,7 @@
           "name": "サンプル C（架空）",
           "position": "助教",
           "description": "架空のメンバー紹介",
-          "image": "/images/person-placeholder.svg",
+          "image": "/images/person-placeholder.png",
           "name_en": "Sample C (fictional)",
           "position_en": "Assistant professor",
           "description_en": "Fictional member profile"
