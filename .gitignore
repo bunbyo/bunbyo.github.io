@@ -168,3 +168,12 @@ dist/
 auth.json
 *.pem
 *.key
+.npmrc
+.netrc
+_netrc
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+credentials.json

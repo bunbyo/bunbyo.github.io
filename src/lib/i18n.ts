@@ -34,9 +34,6 @@ export function localized<T>(data: T, lang: Language): T {
   }
   return output as T;
 }
-export function localizedHtml(html: string, lang: Language) {
-  return html.replace(/href=(['"])(\/[^'"]*)\1/g, (_, quote, url) => `href=${quote}${localPath(url, lang)}${quote}`);
-}
 const ja = {
   institution: '架空大学大学院生命科学研究院', lab: '分子生命解析学',
   prototype: '非公式プロトタイプ / Unofficial prototype', siteTitle: '分子生命解析学 — 非公式プロトタイプ',

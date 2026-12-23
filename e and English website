@@ -1,0 +1,33 @@
+ .pages.yml                                         | 173 [32m++++++++++++++++++[m[31m---[m
+ docs/cms-subpages.md                               |  35 [32m+++[m[31m--[m
+ scripts/validate-subpages.mjs                      | 145 [32m++++++++++++[m[31m-----[m
+ src/components/Footer.astro                        |  17 [32m+[m[31m-[m
+ src/components/Header.astro                        |  17 [32m+[m[31m-[m
+ src/components/Navigation.astro                    |  16 [32m+[m[31m-[m
+ src/components/NewsList.astro                      |  22 [32m++[m[31m-[m
+ src/components/Recruit.astro                       |  13 [32m+[m[31m-[m
+ src/content/access.json                            |   8 [32m+[m[31m-[m
+ src/content/gallery.json                           |   8 [32m+[m[31m-[m
+ src/content/home.json                              |  20 [32m+++[m
+ src/content/links.json                             |  18 [32m++[m[31m-[m
+ src/content/member.json                            |  62 [32m++++++[m[31m--[m
+ src/content/news/sample-2026-12-11.md              |   3 [32m+[m
+ src/content/recruit.json                           |  10 [32m+[m[31m-[m
+ src/content/research.json                          |  20 [32m++[m[31m-[m
+ src/layouts/BaseLayout.astro                       |  16 [32m+[m[31m-[m
+ src/layouts/SubpageLayout.astro                    |   7 [32m+[m[31m-[m
+ src/lib/i18n.ts                                    |  63 [32m++++++++[m
+ src/pages/[...route].astro                         |  20 [32m+++[m
+ src/pages/[section].astro                          |  20 [31m---[m
+ src/pages/category/news/index.astro                |  13 [31m--[m
+ src/pages/index.astro                              |  32 [31m----[m
+ src/styles/global.css                              |  11 [32m++[m
+ src/{pages/access.astro => views/Access.astro}     |   8 [32m+[m[31m-[m
+ src/{pages/gallery.astro => views/Gallery.astro}   |  13 [32m+[m[31m-[m
+ src/views/Home.astro                               |  34 [32m++++[m
+ src/{pages/link.astro => views/Links.astro}        |   7 [32m+[m[31m-[m
+ src/{pages/member.astro => views/Member.astro}     |   8 [32m+[m[31m-[m
+ src/views/News.astro                               |  16 [32m++[m
+ .../publication.astro => views/Publication.astro}  |   6 [32m+[m[31m-[m
+ src/{pages/research.astro => views/Research.astro} |   5 [32m+[m[31m-[m
+ 32 files changed, 643 insertions(+), 223 deletions(-)

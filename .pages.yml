@@ -1,6 +1,8 @@
 media:
   input: public/images
   output: /images
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 5242880
 content:
   - name: news
     label: お知らせ
@@ -252,7 +254,8 @@ content:
                 label: リンク先URL
                 type: string
                 required: true
-                pattern: ^(https?://[^\s]+|/(?!/)[^\s]*)$
+                pattern: ^(https://[^\s\\/@?#]+(?:[/?#][^\s\\]*)?|/(?!/)[^\s\\]*)$
+                description: 外部リンクは https://、サイト内リンクは / で始めてください。
   - name: access
     label: アクセス
     type: file

@@ -1,9 +1,10 @@
 ---
 import source from '../content/recruit.json';
+import { imageUrl } from '../lib/content';
 import { language, localized, localPath } from '../lib/i18n';
 const lang = language(Astro.url.pathname);
 const recruit = localized(source, lang);
-const image = recruit.image?.trim() || '/images/group-placeholder.svg';
+const image = imageUrl(recruit.image, '/images/group-placeholder.svg');
 ---
 
 <section id="recruit" aria-labelledby="recruit-heading">
