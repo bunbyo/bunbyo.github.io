@@ -3,6 +3,16 @@ media:
   output: /images
   extensions: [jpg, jpeg, png, webp]
   maxsize: 5242880
+actions:
+  - name: backup
+    label: バックアップを作成
+    workflow: backup.yml
+    ref: main
+    scope: sidebar
+    confirm:
+      title: バックアップを作成
+      message: main に保存済みの内容と変更履歴をバックアップします。完了後、30日以内に管理担当者にダウンロードを依頼してください。
+      button: 作成する
 content:
   - name: news
     label: お知らせ
